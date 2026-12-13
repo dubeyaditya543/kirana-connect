@@ -6,12 +6,12 @@ export const locationSchema = z.object({
   coordinates: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
 })
 
-const variantSchema = z.array(z.object({
+const variantSchema =z.object({
   netQuantity: z.number().min(1, "Net quantity is required"),
-  unit: Unit,
+  unit: z.enum(Unit),
   price: z.number().min(1, "Price is required"),
   stock: z.number().min(0).default(0)
-}))
+})
 
 export const shopSchema = z.object({
   shopName: z.string().min(1, "Shop name is required"),
@@ -26,5 +26,5 @@ export const productSchema = z.object({
 })
 
 export const shopProductSchema = z.object({
-  variants: variantSchema
+  variant: variantSchema
 })
