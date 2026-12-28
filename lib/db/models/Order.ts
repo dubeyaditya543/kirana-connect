@@ -66,11 +66,14 @@ const orderSchema = new mongoose.Schema<IOrder>({
         }
       },
       priceAtPurchase: {
-        type: Number
+        type: Number,
+        required: true,
+        min: 0
       },
       subTotal: {
         type: Number,
         required: true,
+        min: 0
       },
       productName: {
         type: String,
@@ -81,10 +84,11 @@ const orderSchema = new mongoose.Schema<IOrder>({
         type: Number,
         required: true,
         default: 1,
+        min: 1
       },
       unit: {
         type: String,
-        enum: Unit,
+        enum: Object.values(Unit),
         required: true
       }
     }],

@@ -22,7 +22,7 @@ export async function GET(request: NextRequest, { params }: Params) {
     const { productId } = await params
 
     if (!isValidObjectId(productId)) {
-      return errorResponse("Invalid product id", 400)
+      return errorResponse("In  valid product id", 400)
     }
 
     await connectDB()
