@@ -8,16 +8,17 @@ export enum Unit {
 }
 
 export interface IShopProduct extends Document {
-  shopId: mongoose.Types.ObjectId,
-  productId: mongoose.Types.ObjectId,
+  shopId: mongoose.Types.ObjectId;
+  productId: mongoose.Types.ObjectId;
   variants: Array<{
-    netQuantity: number,
-    unit: Unit,
-    price: number,
-    stock: number
-  }>,
-  createdAt: Date,
-  updatedAt: Date
+    _id: mongoose.Types.ObjectId;
+    netQuantity: number;
+    unit: Unit;
+    price: number;
+    stock: number;
+  }>;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 const shopProductSchema = new mongoose.Schema<IShopProduct>({
